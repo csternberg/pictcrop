@@ -5,12 +5,17 @@ User docs: `README.md`. This file records status, decisions and what to test nex
 
 ## Status (2026-12-15)
 
-Built and working: core module, shared batch layer, edge-crop command, box-crop command (`pictcrop box`), 36 pytest tests (all pass), README.
+Built and working: core module, shared batch layer, edge-crop command, box-crop command (`pictcrop box`), 36 pytest tests (all pass), README with a box-crop diagram (`docs/box-crop-diagram.jpg`).
+
+**Repository:** git repo on `main`, public at github.com/csternberg/pictcrop (pushed 2026-12-15). Two commits: the initial commit and "Ignore local github-check.md note"; **the second commit is local only, not pushed yet**. `CLAUDE.md` edits after that are uncommitted until the user asks. No LICENSE file yet (without one, others have no right to reuse the code; ask the user which licence).
+
+**Verified by the user:** installed with `pip install -e .`, `pictcrop` runs (the Python `Scripts` folder had to be added to PATH, otherwise use `python -m pictcrop`), and the live progress bar works.
+
 **Not yet done / not verified:**
-- Installed with `pip install -e .` by the user; Scripts folder was not on PATH (fix: add the Python `Scripts` folder to the user PATH, or use `python -m pictcrop`). User confirmed it runs and the progress bar works.
-- Not a git repo (no `git init` yet; user hasn't asked).
-- Not tested on real photo collections, HEIC (needs `pip install pillow-heif`), or very large batches.
-- No tests yet for: `--log`, explicit paths/wildcards with a folder part (`photos/*.jpg`), `-o` pointing outside cwd, the interactive progress renderer.
+- Not tested on real photo collections (EXIF-rotated phone photos, big batches), HEIC (needs `pip install pillow-heif`), or `pictcrop box` on real photos.
+- No tests yet for: `--log`, explicit paths with a folder part and wildcards (`photos/*.jpg`), `-o` pointing outside cwd, the interactive progress renderer.
+
+**Conventions:** this repo is public, so keep `CLAUDE.md`, README and code free of local paths, usernames and personal data. A private, git-ignored notes file may sit in this folder; never commit or push it. Commits end with the Co-Authored-By trailer given by the harness.
 
 ## Layout
 
@@ -19,9 +24,10 @@ Built and working: core module, shared batch layer, edge-crop command, box-crop 
 - `src/pictcrop/edge.py` – edge crop: builds the strategy from `-x`/`-y`.
 - `src/pictcrop/box.py` – crop by coordinates: `--box L,T,R,B`, `--at X,Y --size W,H`, or `--dbox X,DX,Y,DY` (= x, width, y, height; user-requested shorthand for --at/--size), optional `--clamp`. Keeps the rectangle; coordinates are in displayed (EXIF-rotated) orientation, right/bottom exclusive. Rectangle outside the image = skipped and logged (like too-small edge crops) unless `--clamp`. Design choices were mine (user gave no syntax); not yet tried on real photos.
 - `src/pictcrop/cli.py` – case-insensitive option normalisation, dispatch via `COMMANDS` (default command `edge`).
+- `docs/box-crop-diagram.jpg` – diagram of the box-crop coordinates and the equivalent commands (generated once with Pillow; no generator script is kept in the repo).
 - `tests/test_pictcrop.py` – pytest; run `python -m pytest -q` from the project root (pyproject sets `pythonpath=src`).
 
-To add a utility (e.g. crop by coordinates): new module with its own parser + `add_common_arguments(p)` + a strategy, then register in `cli.COMMANDS`. Done so far: `edge` (default) and `box`. Other ideas: percentages, aspect-ratio/centre crop, auto-trim.
+To add a utility: new module with its own parser + `add_common_arguments(p)` + a strategy, then register in `cli.COMMANDS`. Done so far: `edge` (default) and `box`. Other ideas: percentages, aspect-ratio/centre crop, auto-trim.
 
 ## Spec decisions (agreed with the user)
 
@@ -56,4 +62,4 @@ pictcrop -C -n -x 50 -y 50        # dry run on a folder of real photos first
 pictcrop Hawaii2015*.jpg -x 100 -o out
 ```
 
-Suggested next steps: try on real photos (check the TTY progress bar, EXIF-rotated phone photos, big batch speed), try `pictcrop box` on real photos, then consider more crop utilities and `git init`.
+Suggested next steps: try both commands on real photos (dry run first), push the pending local commit, add a LICENSE, then consider more crop utilities (percentages, aspect ratio, centre crop, auto-trim).
