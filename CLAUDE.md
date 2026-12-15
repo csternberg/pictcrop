@@ -3,13 +3,17 @@
 Bulk image cropping utility (Python 3.9+, Pillow). Output keeps the input format and is saved as `<name>_cropped.<ext>`.
 User docs: `README.md`. This file records status, decisions and what to test next.
 
-## Status (2026-12-15)
+## Status (2026-12-16)
 
 Built and working: core module, shared batch layer, edge-crop command, box-crop command (`pictcrop box`), 36 pytest tests (all pass), README with a box-crop diagram (`docs/box-crop-diagram.jpg`).
 
-**Repository:** git repo on `main`, public at github.com/csternberg/pictcrop (pushed 2026-12-15). Two commits: the initial commit and "Ignore local github-check.md note"; **the second commit is local only, not pushed yet**. `CLAUDE.md` edits after that are uncommitted until the user asks. No LICENSE file yet (without one, others have no right to reuse the code; ask the user which licence).
+**Repository:** git repo on `main`, public at github.com/csternberg/pictcrop. Use `git status` / `git log` for what is committed and pushed; commit and push only when the user asks. No LICENSE file yet (without one, others have no right to reuse the code; ask the user which licence).
 
-**Verified by the user:** installed with `pip install -e .`, `pictcrop` runs (the Python `Scripts` folder had to be added to PATH, otherwise use `python -m pictcrop`), and the live progress bar works.
+**Verified by the user:** installed with `pip install -e .`, pictcrop runs, and the live progress bar works.
+
+**PATH (Windows, Python install manager):** after install, `pictcrop` may not be found by name because pip puts `pictcrop.exe` in a version-specific `Scripts` folder. Do not add that folder to PATH (it goes stale on a Python upgrade). `%LOCALAPPDATA%\Python\bin` is version-independent and already on the user's PATH; `py install --refresh` should create a `pictcrop` shortcut there (suggested, not yet confirmed). Fallback: `python -m pictcrop`.
+- Editable install: code changes are live, and the refresh only updates shortcuts.
+- Re-run `pip install -e .` after a Python upgrade (then `py install --refresh`), after moving or renaming the repo folder, or after changing `pyproject.toml` (dependencies, command names).
 
 **Not yet done / not verified:**
 - Not tested on real photo collections (EXIF-rotated phone photos, big batches), HEIC (needs `pip install pillow-heif`), or `pictcrop box` on real photos.
@@ -62,4 +66,4 @@ pictcrop -C -n -x 50 -y 50        # dry run on a folder of real photos first
 pictcrop Hawaii2015*.jpg -x 100 -o out
 ```
 
-Suggested next steps: try both commands on real photos (dry run first), push the pending local commit, add a LICENSE, then consider more crop utilities (percentages, aspect ratio, centre crop, auto-trim).
+Suggested next steps: try both commands on real photos (dry run first), add a LICENSE, then consider more crop utilities (percentages, aspect ratio, centre crop, auto-trim).
