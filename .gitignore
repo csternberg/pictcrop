@@ -6,3 +6,4 @@ dist/
 .pytest_cache/
 .venv/
 pictcrop_errors.log
+github-check.md
