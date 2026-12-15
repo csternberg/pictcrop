@@ -11,7 +11,7 @@ Built and working: core module, shared batch layer, edge-crop command, box-crop 
 
 **Verified by the user:** installed with `pip install -e .`, pictcrop runs, and the live progress bar works.
 
-**PATH (Windows, Python install manager):** after install, `pictcrop` may not be found by name because pip puts `pictcrop.exe` in a version-specific `Scripts` folder. Do not add that folder to PATH (it goes stale on a Python upgrade). `%LOCALAPPDATA%\Python\bin` is version-independent and already on the user's PATH; `py install --refresh` should create a `pictcrop` shortcut there (suggested, not yet confirmed). Fallback: `python -m pictcrop`.
+**PATH (Windows, Python install manager):** after install, `pictcrop` may not be found by name because pip puts `pictcrop.exe` in a version-specific `Scripts` folder. Do not add that folder to PATH (it goes stale on a Python upgrade). `%LOCALAPPDATA%\Python\bin` is version-independent and already on the user's PATH; `py install --refresh` creates a `pictcrop` shortcut there (confirmed by the user). Fallback: `python -m pictcrop`.
 - Editable install: code changes are live, and the refresh only updates shortcuts.
 - Re-run `pip install -e .` after a Python upgrade (then `py install --refresh`), after moving or renaming the repo folder, or after changing `pyproject.toml` (dependencies, command names).
 
